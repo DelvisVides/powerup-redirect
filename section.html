@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Sección de redirección</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+  <style>
+    body{font-family:system-ui,sans-serif;margin:12px}
+    a{color:#0b5cab;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .muted{color:#666}
+  </style>
+</head>
+<body>
+  <div id="content" class="muted">Sin enlace configurado.</div>
+  <script>
+    const t = TrelloPowerUp.iframe();
+    async function render() {
+      const url = await t.get('card','shared','redirectUrl');
+      const el = document.getElementById('content');
+      if (!url) {
+        el.textContent = 'No hay URL configurada. Usa el botón "Configurar".';
+      } else {
+        const hostname = (()=>{ try { return new URL(url).hostname.replace(/^www\./,''); } catch { return 'Enlace'; }})();
+        el.innerHTML = `Enlace actual: <a href="${url}" target="_blank" rel="noopener">${hostname}</a>`;
+      }
+    }
+    render();
+  </script>
+</body>
+</html>

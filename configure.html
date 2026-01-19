@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Configurar enlace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+  <style>
+    body{font-family:system-ui,sans-serif;margin:12px}
+    label,input{display:block;width:100%}
+    input[type="url"]{padding:8px;margin:8px 0 12px}
+    .row{display:flex;gap:8px}
+    button{padding:8px 12px}
+  </style>
+</head>
+<body>
+  <label for="url">URL de redirección</label>
+  <input id="url" type="url" placeholder="https://ejemplo.com/página" required />
+  <div class="row">
+    <button id="save">Guardar</button>
+    <button id="clear">Quitar</button>
+  </div>
+  <script>
+    const t = TrelloPowerUp.iframe();
+    async function init() {
+      const current = await t.get('card','shared','redirectUrl');
+      if (current) document.getElementById('url').value = current;
+      document.getElementById('save').addEventListener('click', async () => {
+        const val = document.getElementById('url').value.trim();
+        if (!val) return;
+        try {
+          new URL(val);
+          await t.set('card','shared','redirectUrl', val);
+          await t.closePopup();
+        } catch {
+          alert('Introduce una URL válida (ej.: https://mi-dominio.com)');
+        }
+      });
+      document.getElementById('clear').addEventListener('click', async () => {
+        await t.remove('card','shared','redirectUrl');
+        await t.closePopup();
+      });
+    }
+    init();
+  </script>
+</body>
+</html>
